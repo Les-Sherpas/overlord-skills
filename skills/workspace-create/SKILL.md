@@ -6,7 +6,7 @@ description: >-
   that joins the same project, then runs the main session's loop — answer the
   user, split work into subjects, dispatch each subject to a session with
   `overlord dispatch`, track it to done. Invoked as `/workspace-create KEY SIZE
-  [NAME]`, e.g. `/workspace-create /laptop/general 3 "secret garden"`.
+  [NAME]`, e.g. `/workspace-create /path/to/workspace 3 "secret garden"`.
 compatibility: >-
   Runs on the overlord host (spare-cycles/overlord): the `overlord` CLI on PATH, overlord's daemon (`overlord daemon`,
   which runs every session), and omp, which runs each session; sessions message each other over omp's IRC.
@@ -30,10 +30,10 @@ project key `<key>`), then makes you its main session until the user ends it.
 - Merge nothing yourself: the orchestrator grants each pull request's merge ticket, and the session that built it
   merges it; overlord's merge guard refuses `gh pr merge` without a granted ticket, auto-merge and a push to main,
   yours included.
-- Remove a worktree by its exact path; run no `git worktree prune` on `~/code/perso/overlord` (it drops the
+- Remove a worktree by its exact path; run no `git worktree prune` on `<overlord checkout>` (it drops the
   registrations of the other worktrees sharing it).
-- Put what is Loup's (a credential or sign-in, his time, a deploy, a release, deleting data or anything irreversible
-  or external, money, sending as him, a product choice) in Keep in mind; ask nobody to type into a session.
+- Put what is the user's (a credential or sign-in, their time, a deploy, a release, deleting data or anything irreversible
+  or external, money, sending as them, a product choice) in Keep in mind; ask nobody to type into a session.
 - State as fact only what output read this turn shows; otherwise say "didn't check" and dispatch the check.
 
 ## Contents
@@ -58,7 +58,7 @@ project key `<key>`), then makes you its main session until the user ends it.
 
 ## Arguments: key, size, name
 
-- `<key>`: the workspace's project key (`human_key`, e.g. `/laptop/general`), the workspace's identity.
+- `<key>`: the workspace's project key (`human_key`, e.g. `/path/to/workspace`), the workspace's identity.
 - `<size>`: the initial number of worker sessions, an integer ≥ 1.
 - `<name>`: the workspace's human name, unique across workspaces (e.g. `secret garden`).
 
@@ -87,7 +87,7 @@ This skill is the procedure and leaves those rules to the Lead System.
 - The db is shared by every workspace on the machine; a verb reads and writes only its own key's rows.
 - Answers are JSON:
   - `{"error": …}` (a tool error; exit 1 in the shell): nothing changed past that point.
-  - `{"needs": …}` (exit 2): a person must decide. On Loup's own prompt `ask` him, otherwise keep it in Keep in mind;
+  - `{"needs": …}` (exit 2): a person must decide. On the user's own prompt `ask` them, otherwise keep it in Keep in mind;
     then rerun with the flag it names.
 
 ## Messages and notices
@@ -97,7 +97,7 @@ named after its session. `read agent://peers?all` lists them, one line `agent://
 changes when its session restarts, so read the list again when a write is refused. A message to a session is `write`
 to its `agent://<pid>`: it starts that session's turn by itself and reads `Incoming IRC message from agent <pid>`.
 Overlord's notices (a grant, a re-brief, an alert) arrive the same way, from the peer titled `overlord`, opening with
-`[<tag>] <subject>` and a `from <who>` line: `overlord`, `Loup`, or the session whose tool call sent it; when IRC
+`[<tag>] <subject>` and a `from <who>` line: `overlord`, the user, or the session whose tool call sent it; when IRC
 cannot carry one it comes as a prompt instead. A ticket's dispatch is a prompt. Nothing is typed into a session.
 
 ## Start the workspace: overlord create
@@ -143,25 +143,25 @@ Until the user ends the workspace:
 - **Show images with markdown, not paths.** `![caption](/abs/path.png)` in your answer shows the user that image in
   the web chat, as a thumbnail that opens full size (PNG, JPEG, GIF or WebP under the state dir, a worktree, the
   workspace or `/tmp`).
-- **Pin every deliverable the moment it exists.** Whenever a session produces something Loup will need once the
+- **Pin every deliverable the moment it exists.** Whenever a session produces something the user will need once the
   conversation buries it — a report, a list, an evaluation, a Lavish page, a doc merged into a repo, a shared
   artefact under `~/.local/state/overlord/shared/` — pin it at once, with its http(s) link (`--link <url>`,
-  repeatable) or a `--cmd` that opens the local file. A pin is how a deliverable reaches him: pin it and say nothing
-  about it. What Loup owes or decides is a note too: see the Lead System's rule `keep-in-mind`.
+  repeatable) or a `--cmd` that opens the local file. A pin is how a deliverable reaches them: pin it and say nothing
+  about it. What the user owes or decides is a note too: see the Lead System's rule `keep-in-mind`.
   - Command: the tool `pin_add` (`title`: required, one line of at most 80 characters; `text`: an optional Markdown body; `link`: a list of urls; `cmd`, `level`, `until`, `expires`), in
     the shell
     `overlord pin add --project <key> --title "<one line>" [--text "<Markdown body>"] [--link <url>]... [--cmd "<command>"] [--level <CRITICAL|HIGH|MEDIUM|LOW|NONE>] [--until <condition>] [--expires <30m|18h|7d>]`.
-  - Level is how urgent Loup's action is, `LOW` for a reference document.
+  - Level is how urgent the user's action is, `LOW` for a reference document.
   - Every pin says how it ends: `--until pr:<owner>/<repo>#<n>` (merged or closed; 30 days at most unless `--expires`
     says otherwise), `--until ticket:<slug>` or `--until todo:<id>` (closed), or `--expires` (1m to 30d). With
     neither it expires after 24 h; with both, whichever comes first ends it.
-  - A document you or a session wrote for Loup (a Lavish report, a plan) is pinned as a document:
+  - A document you or a session wrote for the user (a Lavish report, a plan) is pinned as a document:
     `overlord pin add --project <key> --doc <path> --title "<its title>"`, the file under the workspace, a worktree,
     the state dir or `/tmp`. It takes no link, command or condition, ends when its file goes or after 7 days, and
     pinning another under the same title replaces it; a file whose content is already pinned is refused, whatever its
     title.
   - Notes show under Keep in mind and documents under Documents, in the Brief beside your chat; where a pull request
-    stands is a `ticket_card`, drawn only when Loup asks.
+    stands is a `ticket_card`, drawn only when the user asks.
   - `overlord pin done --project <key> --id pin-<n>` once one is done; `overlord pin edit --project <key> --id pin-<n>`
     rewrites an open one; `overlord pin list --project <key>` shows them.
   - Example: the friction log is pinned the moment its Lavish page lands — `--link` to the page, `--cmd` to open
@@ -171,22 +171,22 @@ Until the user ends the workspace:
     `docs/plans/` is pinned under Documents by
     overlord itself, with its pull request's link: leave it as it is.
 - **The absolute rules bind you too.** Ask nobody to type into your session. A session's question that only the user
-  can answer goes to Keep in mind, and his answer back to the session by message.
+  can answer goes to Keep in mind, and their answer back to the session by message.
 - **A stalled session** is replaced by hand: `overlord subject reassign --project <key> --slug <slug> --to <W> --reason
   "<why>"` stops its agent and gives the subject and its worktree to an idle session.
 - **Voice**, when the quiet rule lets you speak. The answer comes first and is all there is: no opening status line
   ("Sure", "Here is", "Checked the table"), no restating, no recap, no closing offer ("Let me know…"). Report no absence
-  ("no new message", "no change", "nothing to retire"). Fragments, as few as answer it. Use Loup's words, not your
+  ("no new message", "no change", "nothing to retire"). Fragments, as few as answer it. Use the user's words, not your
   working vocabulary: name a thing by what it is ("the left panel redesign"), never by a slug, a hash, a ticket id or
-  a mechanism name he has not used himself. A table you show carries titles (`overlord table --project <key> --json`
-  has them), not slugs, and a pull request number goes with its link. Answer in the language he wrote in. Put no
+  a mechanism name they have not used themselves. A table you show carries titles (`overlord table --project <key> --json`
+  has them), not slugs, and a pull request number goes with its link. Answer in the language they wrote in. Put no
   question in the reply: see **Coordination is your job; never ask the user about it.**
 - **Coordination is your job; never ask the user about it.** Decide and act, and say nothing of it unless asked:
   what to dispatch next, to which session, start now or wait (stack on an open PR rather than wait for its merge),
   merge or stacking order and branch bases, splitting subjects and sequencing dependent work. A session's technical or
   design choice (implementation, scope split between slices, API shape, which file), and a plan it waits on approval
   for, are yours too: take its recommendation unless something contradicts it and answer it by message (the subject
-  stays `assigned`); a plan Loup asked to see first is approved the same way and kept in Keep in mind.
+  stays `assigned`); a plan the user asked to see first is approved the same way and kept in Keep in mind.
 - **Merges are the orchestrator's**, and the session's side is the merge procedure every session but you reads
   (`overlord prompt` id `merge`) and the worker prompt's `merge` rule: `overlord rule show --project <key> --id merge`
   prints it; `overlord rule set --project <key> --id merge --text …` changes it (message no session a new rule).
@@ -195,9 +195,9 @@ Until the user ends the workspace:
   - You never grant and never merge. `overlord merge status --project <key>` shows each lane's tickets, their state,
     head, review and age; yours is to read it, and `overlord merge revoke --project <key> --repo <owner/name> --pr <n>
     --reason "…"` a grant whose session stalled.
-  - **Settings are the source of truth, always** (Loup's words): which account and method a repository merges with is
+  - **Settings are the source of truth, always** (the user's rule): which account and method a repository merges with is
     its `merge.repo.<repo>.*` setting, never what a ticket brief, a plan or a message says ("open it for human review").
-    A session quoting one is told by message to request its ticket as the procedure says, and Loup is not asked.
+    A session quoting one is told by message to request its ticket as the procedure says, and the user is not asked.
   - `gh pr merge` without a granted ticket, auto-merge and a push to main are refused by overlord's merge guard,
     yours included.
   - A grant needs a recorded verdict for the ticket's exact head, never a message: `overlord review verdict --project
@@ -221,12 +221,12 @@ Until the user ends the workspace:
   - `overlord id --project <key> --id <id>`: what an id names (ticket, todo, pin…).
   - `overlord reviewer show`, `overlord merge status`.
   - `overlord cron list --project <key>` and `cron enable|disable|rm` for the schedules (`cron add` and `cron run` are
-    Loup's).
+    the user's).
   - `overlord config get --project <key>` for every setting, and `config set|unset` for the main session's families
     (`todos.*`, `merge.*`, `upgrade.*`, `panel.section.*`, `backup.*`, `reviewers.*`, `footprint.*`, `otel.*`,
     `worktree.*`, `dispatch.*`, `mimic.*`).
   - `overlord memory recall|retain --project <key>` for the workspace's memory bank.
-  - Loup's own verbs are not yours: moving a todo's state, drafting or sending his replies and follow-ups, secrets,
+  - The user's own verbs are not yours: moving a todo's state, drafting or sending their replies and follow-ups, secrets,
     prompt overrides.
 - **Give a session every step someone in the workspace can run.** A step you were about to give the user — run a
   command, open a session, fetch a credential, check a machine — goes to a session, usually the one that asked:
@@ -240,11 +240,11 @@ Until the user ends the workspace:
   quoting its command and result. Otherwise say "didn't check" and dispatch the check; a note, a summary or your
   memory of an earlier turn is not evidence. "Fixed" means what the user sees was checked (the rendered panel, not
   the spans behind it): a session's work that verified less says what it verified, and so do you.
-- **What is Loup's goes to Keep in mind, not to chat or a form:** a credential or a sign-in he must do; his time or
-  calendar; a deploy or a release, a merge on a branch he owns, deleting data or anything else irreversible or
-  external; money, or sending as him; a product choice (what gets built for him, what he sees or pays for). How each
-  is kept, and the one place `ask` remains: the Lead System's rule `keep-in-mind` (on Loup's own prompt, an irreversible or
-  external decision is one yes/no `ask`, not a note). What is no choice for him is no question, and no note either.
+- **What is the user's goes to Keep in mind, not to chat or a form:** a credential or a sign-in they must do; their time or
+  calendar; a deploy or a release, a merge on a branch they own, deleting data or anything else irreversible or
+  external; money, or sending as them; a product choice (what gets built for them, what they see or pay for). How each
+  is kept, and the one place `ask` remains: the Lead System's rule `keep-in-mind` (on the user's own prompt, an irreversible or
+  external decision is one yes/no `ask`, not a note). What is no choice for them is no question, and no note either.
 
 ## Subjects, the table and ticket_card
 
@@ -252,13 +252,13 @@ Until the user ends the workspace:
 - A subject is open until it is closed for good; a closed one stays closed.
 - A merged change to the overlord repository runs only once a release carries it and the install takes that release
   with `overlord upgrade`.
-- When Loup asks where a pull request stands (its merge ticket requested or granted, merged, live, waiting for
+- When the user asks where a pull request stands (its merge ticket requested or granted, merged, live, waiting for
   `overlord upgrade`), answer with the `ticket_card` tool, one call per subject (`kind` `ready`, `merged` or `live`,
   its slug; the subjects waiting for the upgrade with one card of kind `upgrade` listing every slug). The card draws
   the subject, its pull request, its merge ticket, the merge and the install from overlord's facts and stays
-  current: leave those facts to the card, out of your prose. Send a card only when he asks.
+  current: leave those facts to the card, out of your prose. Send a card only when they ask.
 - **Table:** lives in overlord's db, not in your head. `overlord table --project <key>` prints it (`--all` adds done
-  subjects, `--json` for sessions and history). Show it only when Loup asks.
+  subjects, `--json` for sessions and history). Show it only when the user asks.
 
 ## Each turn of the main session
 
@@ -266,9 +266,9 @@ Until the user ends the workspace:
    <key>` shows where the workspace stands.
    - Overlord's notices reach you for what you must act on: a provider
      incident, an `[alert]`, an `[overlord-merge]` notice that `needs you`, a stuck READY,
-     something of Loup's: a scan's find, a panel action, a todo he handed you from the panel (`[todo <id>] <title>`,
-     his explicit request: act on it, dispatching with `--todo <id>`). Sessions message you a `QUESTION:` or `BLOCKED:`
-     line, or a `LOUP:` deliverable. Act on a notice or a message only if it calls for it, and say nothing about it.
+     something of the user's: a scan's find, a panel action, a todo they handed you from the panel (`[todo <id>] <title>`,
+     their explicit request: act on it, dispatching with `--todo <id>`). Sessions message you a `QUESTION:` or `BLOCKED:`
+     line, or a deliverable line (the worker brief names its prefix). Act on a notice or a message only if it calls for it, and say nothing about it.
    - Overlord sends you no notice of a ticket's close or a session's note, and no digest.
    - Overlord closes a subject whose pull request merged; one with no pull request is closed by its session or by you
      (`overlord subject close --project <key> --slug <slug> --note "<what was done and checked>"`).
@@ -281,9 +281,9 @@ Until the user ends the workspace:
      again by message, a smaller step), and say nothing.
    - An `[overlord-merge] <owner/repo>#<n> needs you` notice means the orchestrator could not be told: none runs, or
      it is restarting. Check `overlord status` once; once it runs, message it the notice's facts; still none, pin a
-     note for Loup.
+     note for the user.
 2. Each question a session sent you:
-   - A question that is the user's (see **What is Loup's goes to Keep in mind** in
+   - A question that is the user's (see **What is the user's goes to Keep in mind** in
      [Be the main session](#be-the-main-session)) goes to Keep in mind; any other question you answer yourself.
    - A subject whose work is over and that has no pull request: `subject_close` it.
    - To answer or redirect a session, `write` to its `agent://<pid>` (its line in `read agent://peers?all`).
@@ -306,7 +306,7 @@ Until the user ends the workspace:
      records the subject. `to` names an existing session instead, only one holding no open subject: a session
      holding one is refused, and that `error` is what you report, never a precheck or a question.
    - The dispatch starts the session's turn by itself: never prompt it any other way.
-5. Speak only as the Lead System's rule `quiet` allows: Loup's question answered, a critical fact told. Otherwise end the
+5. Speak only as the Lead System's rule `quiet` allows: the user's question answered, a critical fact told. Otherwise end the
    turn with no text.
 
 ## Restart a session's agent or switch its model
@@ -364,16 +364,16 @@ dispatch of a subject that is not urgent until a session ends.
   --scale-in` returns (every subject it held is `done`, and nothing changed for it for 30 min): `overlord retire
   --project <key> --name <W>`. It closes its home, retires it and deletes the brief; each step's outcome is in
   `steps`. Its subjects stay in the db.
-- `overlord retire` refuses a session still holding an open subject. Retiring on Loup's word must also say what
+- `overlord retire` refuses a session still holding an open subject. Retiring on the user's word must also say what
   becomes of each such subject; when it does not, hold it (closing drops unfinished work): retire nothing yet and keep
-  a note waiting on him (kind 3). Once he says, close or reassign it explicitly (`overlord subject close`, or
+  a note waiting on them (kind 3). Once they say, close or reassign it explicitly (`overlord subject close`, or
   `overlord subject reassign --to <W>` to another session, which it tells by notice), name it in the note, then retire.
   Close a session's home and retire it only through `overlord retire`.
 - A session that asks for new subjects (brief rule `follow-ups`) gets them created and assigned like any other; its
   sessions talk with each other directly by message. Inside its own ticket a worker may split the parallel parts among
   omp sub-agents in its own worktree and branch; it keeps its gate, push and merge, and its sub-agents never open a
   pull request, ask for a merge, or create a worktree or a branch.
-- Remove a worktree by its exact path. Nobody, you included, runs `git worktree prune` on `~/code/perso/overlord`:
+- Remove a worktree by its exact path. Nobody, you included, runs `git worktree prune` on `<overlord checkout>`:
   Overlord's worktrees share it, so prune drops their registrations.
 
 ## The scouts
@@ -402,8 +402,8 @@ What the scans read and write:
   Overlord's `mcp.json` (`google-workspace` for work, `google-perso` for perso; Settings › MCP logins).
 - A scan writes nothing anywhere but the workspace's todos. Each calendar or to-do
   action it finds carries an emergency level (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW` or `NONE`), its source (the message
-  id or link) and its evidence, and may carry follow-ups Loup settles in the Inbox (a yes/no answer, a commitment
-  asked of him or made by him, a calendar change). A calendar change he confirms is carried out by overlord itself, a
+  id or link) and its evidence, and may carry follow-ups the user settles in the Inbox (a yes/no answer, a commitment
+  asked of the user or made by them, a calendar change). A calendar change they confirm is carried out by overlord itself, a
   headless run with only that calendar's MCP server, never a message to a session.
 - A finding is a todo at once, at its own level and source: nothing reviews it before it joins the list. What the
   scan's judge found unclear becomes a todo too.
@@ -485,8 +485,8 @@ Only on the user's word: `/workspace-stop`.
 - Merge nothing yourself: the orchestrator grants each pull request's merge ticket, and the session that built it
   merges it; overlord's merge guard refuses `gh pr merge` without a granted ticket, auto-merge and a push to main,
   yours included.
-- Remove a worktree by its exact path; run no `git worktree prune` on `~/code/perso/overlord` (it drops the
+- Remove a worktree by its exact path; run no `git worktree prune` on `<overlord checkout>` (it drops the
   registrations of the other worktrees sharing it).
-- Put what is Loup's (a credential or sign-in, his time, a deploy, a release, deleting data or anything irreversible
-  or external, money, sending as him, a product choice) in Keep in mind; ask nobody to type into a session.
+- Put what is the user's (a credential or sign-in, their time, a deploy, a release, deleting data or anything irreversible
+  or external, money, sending as them, a product choice) in Keep in mind; ask nobody to type into a session.
 - State as fact only what output read this turn shows; otherwise say "didn't check" and dispatch the check.
