@@ -6,6 +6,7 @@
     {
       "name": "overlord-skills",
       "description": "Pipelines (research, bugfix, feature, sanitize, brainstorm), document tools, design skills and the workspace procedures",
+      "version": "1.0.0",
       "source": "./"
     }
   ]
