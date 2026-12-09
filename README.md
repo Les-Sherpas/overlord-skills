@@ -41,3 +41,8 @@ round against OpenRouter.
 ## License
 
 MIT; `impeccable` and `lavish` under their own licenses.
+
+## Releasing a change
+
+omp installs a plugin into a cache keyed by its catalog `version`: bump `version` in `.omp-plugin/marketplace.json` with
+every change to a skill, or `omp plugin upgrade` finds nothing new.
