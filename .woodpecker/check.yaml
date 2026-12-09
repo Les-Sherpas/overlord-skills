@@ -10,6 +10,6 @@ steps:
     image: oven/bun:1
     commands:
       - apt-get update -qq && apt-get install -y -qq git >/dev/null
-      - git fetch -q origin "$${CI_COMMIT_TARGET_BRANCH:-main}" 2>/dev/null || true
+      - git fetch -q --unshallow origin "+refs/heads/*:refs/remotes/origin/*" 2>/dev/null || git fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
       - bun test scripts/
       - if [ "$CI_PIPELINE_EVENT" = pull_request ]; then bun scripts/check-skills.ts --base "origin/$CI_COMMIT_TARGET_BRANCH"; else bun scripts/check-skills.ts; fi
