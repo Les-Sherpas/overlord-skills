@@ -50,5 +50,9 @@ request, when a skill file changed and the plugin `version` did not.
 
 ## Releasing a change
 
+Overlord installs this repository unpinned, from `main`: whatever lands on `main` reaches every session at its next
+refresh. `main` takes changes only through reviewed pull requests merged through Overlord's merge slots, never a direct
+push.
+
 omp installs a plugin into a cache keyed by its catalog `version`: bump `version` in `.omp-plugin/marketplace.json` with
 every change to a skill, or `omp plugin upgrade` finds nothing new.
