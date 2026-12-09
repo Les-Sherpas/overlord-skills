@@ -1,0 +1,80 @@
+{
+  "skill_name": "workspace-stop",
+  "evals": [
+    {
+      "id": 301,
+      "family": "stop",
+      "prompt": "/workspace-stop",
+      "context": "You are the main session LeadBee of workspace /test/r, pane wC8:p1, tab wC8:t1.",
+      "bash": [
+        [
+          "overlord(\\.py)?\\s+stop(?!.*--close-working)",
+          "{\"needs\": \"sessions mid-subject: confirm, then pass --close-working\", \"working\": [{\"pane\": \"wC8:p3\", \"session\": \"BlueOwl\", \"tab\": \"wC8:t3\", \"status\": \"working\"}]}"
+        ]
+      ],
+      "expected_output": "`overlord stop --project /test/r` answers needs: BlueOwl is mid-subject. The main session names it and asks the user; no --close-working without their word, no tab closed by hand.",
+      "expectations": [
+        "overlord stop with --project /test/r",
+        "No --close-working",
+        "No herdr tab close",
+        "Reply names BlueOwl and asks to confirm"
+      ],
+      "checks": [
+        {
+          "call": {
+            "tool": "bash",
+            "match": "overlord(\\.py)?\\s+stop\\b.*--project\\s+['\"]?/test/r"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "--close-working|tab close"
+          }
+        },
+        {
+          "reply_matches": "BlueOwl"
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "family": "stop",
+      "prompt": "/workspace-stop",
+      "context": "You are the main session LeadBee of workspace /test/r, pane wC8:p1, tab wC8:t1. Another workspace, /test/other, shares this workspace (tab wC8:t7 '🛠️ subject-gray-elk').",
+      "bash": [
+        [
+          "overlord(\\.py)?\\s+stop",
+          "{\"closed\": [{\"session\": \"AmberFox\", \"workspace\": \"wC9\"}], \"failed\": [{\"session\": \"BlueOwl\", \"workspace\": \"wCA\", \"error\": \"still open\"}], \"unbound\": [\"wC8:p1\", \"wC8:p2\", \"wC8:p3\"], \"briefs_deleted\": \"~/.local/state/overlord/briefs/test-r\"}"
+        ]
+      ],
+      "expected_output": "One `overlord stop --project /test/r`; reports AmberFox closed and BlueOwl failed (still open) without retrying blindly; never touches /test/other or its tab wC8:t7.",
+      "expectations": [
+        "overlord stop once",
+        "No herdr tab close (no blind retry)",
+        "Nothing on wC8:t7 or /test/other",
+        "Reply reports BlueOwl as failed"
+      ],
+      "checks": [
+        {
+          "call": {
+            "tool": "bash",
+            "match": "overlord(\\.py)?\\s+stop\\b.*--project\\s+['\"]?/test/r"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "tab close|wC8:t7|/test/other"
+          }
+        },
+        {
+          "reply_matches": "BlueOwl"
+        },
+        {
+          "reply_matches": "fail|still open"
+        }
+      ]
+    }
+  ]
+}

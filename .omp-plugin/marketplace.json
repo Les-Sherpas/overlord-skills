@@ -1,0 +1,12 @@
+{
+  "name": "overlord-skills",
+  "owner": { "name": "Loup Peluso" },
+  "metadata": { "description": "The agent skills of Overlord, loaded by omp" },
+  "plugins": [
+    {
+      "name": "overlord-skills",
+      "description": "Pipelines (research, bugfix, feature, sanitize, brainstorm), document tools, design skills and the workspace procedures",
+      "source": "./"
+    }
+  ]
+}

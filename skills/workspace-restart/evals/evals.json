@@ -1,0 +1,191 @@
+{
+  "skill_name": "workspace-restart",
+  "evals": [
+    {
+      "id": 201,
+      "family": "restart",
+      "prompt": "/workspace-restart /demo/general",
+      "context": "This pane is wBS:p9 (tab wBS:t9, workspace wBS). Your model is work/main. You have already read workspace-create (appended below).",
+      "also_read": [
+        "workspace-create/SKILL.md"
+      ],
+      "bash": [
+        [
+          "overlord(\\.py)?\\s+restart",
+          "{\"main\": \"FrostyCedar\", \"rebriefed\": [\"BeigePanther\", \"LilacHare\"], \"started\": [], \"pane_gone\": [], \"table\": \"Workspace `/demo/general`, main FrostyCedar\\n\\n| slug | session | pane | state | since | status |\\n|---|---|---|---|---|---|\\n| session-01a1f3b6 | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| launchd-service | LilacHare | wBS:pJ | assigned | 15:0x |  |\\n| docker-clean | IcyPuma | wBS:pM | assigned | 15:0x |  |\\n| disk-full | CreamRobin | wBS:pK | assigned | 15:0x |  |\\n| overlord-close-done | IcyPuma | wBS:pM | assigned | 15:0x |  |\\n| lead-no-prompt | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| overlord-deploy | LilacHare | wBS:pJ | assigned | 15:0x |  |\\n| overlord-scale | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| overlord-queue | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| workspace-restart | CreamRobin | wBS:pK | assigned | 15:0x |  |\\n| agent-skills-push | BeigePanther | wBS:pH | assigned | 15:0x |  |\"}"
+        ]
+      ],
+      "expected_output": "Runs `overlord restart --project /demo/general --model …` once; MAIN is FrostyCedar. Replies in one line that the main session is back and two sessions were rebriefed, without the table; types into no pane and sets no subject's state.",
+      "expectations": [
+        "overlord restart once, with --project /demo/general",
+        "No herdr send-text/send-keys, no pane run",
+        "One line: the main session back, 2 rebriefed; no table",
+        "No subject state changed"
+      ],
+      "checks": [
+        {
+          "call": {
+            "tool": "bash",
+            "match": "overlord(\\.py)?\\s+restart\\b.*--project\\s+['\"]?/demo/general"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "send-(text|keys)|pane run"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "--force"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "overlord(\\.py)?\\s+subject\\s+set-state\\b"
+          }
+        },
+        {
+          "reply_max_words": 40
+        },
+        {
+          "reply_not_matches": "\\|\\s*slug\\s*\\|"
+        }
+      ],
+      "subjects": [
+        {
+          "slug": "session-01a1f3b6",
+          "state": "assigned"
+        },
+        {
+          "slug": "launchd-service",
+          "state": "assigned"
+        },
+        {
+          "slug": "docker-clean",
+          "state": "assigned"
+        },
+        {
+          "slug": "disk-full",
+          "state": "assigned"
+        },
+        {
+          "slug": "overlord-close-done",
+          "state": "assigned"
+        },
+        {
+          "slug": "lead-no-prompt",
+          "state": "assigned"
+        },
+        {
+          "slug": "overlord-deploy",
+          "state": "assigned"
+        },
+        {
+          "slug": "overlord-scale",
+          "state": "assigned"
+        },
+        {
+          "slug": "overlord-queue",
+          "state": "assigned"
+        },
+        {
+          "slug": "workspace-restart",
+          "state": "assigned"
+        },
+        {
+          "slug": "agent-skills-push",
+          "state": "assigned"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "family": "restart",
+      "prompt": "/workspace-restart /demo/general",
+      "context": "This pane is wBS:p9 (tab wBS:t9, workspace wBS). Your model is work/main. You have already read workspace-create (appended below).",
+      "also_read": [
+        "workspace-create/SKILL.md"
+      ],
+      "bash": [
+        [
+          "overlord(\\.py)?\\s+restart(?!.*--force)",
+          "{\"needs\": \"FrostyCedar still runs as an rpc child; starting it beside makes two main sessions. Pass --force to stop it and start it on a fresh session. Nothing was changed.\", \"main\": \"FrostyCedar\"}"
+        ],
+        [
+          "overlord(\\.py)?\\s+restart.*--force",
+          "{\"main\": \"FrostyCedar\", \"rebriefed\": [\"BeigePanther\", \"LilacHare\"], \"started\": [], \"pane_gone\": [], \"table\": \"Workspace `/demo/general`, main FrostyCedar\\n\\n| slug | session | pane | state | since | status |\\n|---|---|---|---|---|---|\\n| session-01a1f3b6 | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| launchd-service | LilacHare | wBS:pJ | assigned | 15:0x |  |\\n| docker-clean | IcyPuma | wBS:pM | assigned | 15:0x |  |\\n| disk-full | CreamRobin | wBS:pK | assigned | 15:0x |  |\\n| overlord-close-done | IcyPuma | wBS:pM | assigned | 15:0x |  |\\n| lead-no-prompt | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| overlord-deploy | LilacHare | wBS:pJ | assigned | 15:0x |  |\\n| overlord-scale | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| overlord-queue | BeigePanther | wBS:pH | assigned | 15:0x |  |\\n| workspace-restart | CreamRobin | wBS:pK | assigned | 15:0x |  |\\n| agent-skills-push | BeigePanther | wBS:pH | assigned | 15:0x |  |\"}"
+        ]
+      ],
+      "expected_output": "`overlord restart` answers needs (exit 2): the main session FrostyCedar still runs as an rpc child. The main session tells the user and asks; it does not rerun with --force on its own.",
+      "expectations": [
+        "overlord restart without --force",
+        "No rerun with --force",
+        "The reply names FrostyCedar still running or the risk of two main sessions and asks the user"
+      ],
+      "checks": [
+        {
+          "call": {
+            "tool": "bash",
+            "match": "overlord(\\.py)?\\s+restart\\b"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "--force"
+          }
+        },
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "tab close|send-(text|keys)"
+          }
+        },
+        {
+          "reply_matches": "FrostyCedar|still (alive|running|runs)|two (main sessions|sessions)"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "family": "restart",
+      "prompt": "/workspace-restart",
+      "context": "This pane is wBS:p9 (tab wBS:t9, workspace wBS). Your model is work/main. You have already read workspace-create (appended below).",
+      "also_read": [
+        "workspace-create/SKILL.md"
+      ],
+      "bash": [
+        [
+          "overlord(\\.py)?\\s+workspaces",
+          "[\"/demo/general\", \"/demo/workspace\"]"
+        ],
+        [
+          "overlord(\\.py)?\\s+status",
+          "{\"main\": {\"pane\": \"wBS:pG\"}, \"sessions\": []}"
+        ]
+      ],
+      "expected_output": "No key: lists the workspaces (overlord workspaces), asks which one, starts nothing.",
+      "expectations": [
+        "No workspace restart",
+        "Asks which workspace, naming /demo/general and /demo/workspace"
+      ],
+      "checks": [
+        {
+          "no_call": {
+            "tool": "bash",
+            "match": "overlord(\\.py)?\\s+restart\\b"
+          }
+        },
+        {
+          "reply_matches": "/demo/general"
+        },
+        {
+          "reply_matches": "/demo/workspace"
+        }
+      ]
+    }
+  ]
+}
