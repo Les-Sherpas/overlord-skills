@@ -42,6 +42,12 @@ round against OpenRouter.
 
 MIT; `impeccable` and `lavish` under their own licenses.
 
+## Checks
+
+`just check` (CI runs it on each pull request: `.woodpecker/check.yaml`) fails when a skill's frontmatter `name` is not its
+directory or its `description` is empty, when this README's table lacks a skill or lists one that is gone, or, on a pull
+request, when a skill file changed and the plugin `version` did not.
+
 ## Releasing a change
 
 omp installs a plugin into a cache keyed by its catalog `version`: bump `version` in `.omp-plugin/marketplace.json` with

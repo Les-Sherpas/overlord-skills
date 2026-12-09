@@ -1,3 +1,8 @@
+[doc("The repository check: each skill's frontmatter, the README's list, the plugin version; --base <ref> also requires a version bump when a skill file changed")]
+check *args:
+    bun test scripts/check-skills.test.ts
+    bun scripts/check-skills.ts {{args}}
+
 inspect := "inspect-ai>=0.3,<0.4"
 
 # The eval tooling's own tests with no model call (`test_*.py`: the harness, analysis, judge, merge and runner), then

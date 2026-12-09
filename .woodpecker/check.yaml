@@ -1,0 +1,15 @@
+# The repository check on each pull request and each push to main: every skill's frontmatter, the README's list, and the
+# plugin version bumped when a skill file changed (scripts/check-skills.ts).
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+steps:
+  - name: check
+    image: oven/bun:1
+    commands:
+      - apt-get update -qq && apt-get install -y -qq git >/dev/null
+      - git fetch -q origin "$${CI_COMMIT_TARGET_BRANCH:-main}" 2>/dev/null || true
+      - bun test scripts/
+      - if [ "$CI_PIPELINE_EVENT" = pull_request ]; then bun scripts/check-skills.ts --base "origin/$CI_COMMIT_TARGET_BRANCH"; else bun scripts/check-skills.ts; fi
