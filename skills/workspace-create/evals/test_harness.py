@@ -40,8 +40,12 @@ class Prompt(unittest.TestCase):
         text = harness.system_prompt("workspace-create", {})
         lead = text.split("\n# workspace-create\n", 1)[0]
         self.assertIn('<rule id="quiet">', lead)
-        self.assertLess(lead.index('<rule id="quiet">'), lead.index("You have run this workspace alongside Loup"))
+        personality = harness.read_at(None, harness.LEAD_PROMPTS[1])
+        self.assertTrue(personality.strip())
+        self.assertIn(personality.strip().split("{{")[0].strip()[:40], lead)
         self.assertNotIn("{{", lead)
+        self.assertNotIn("{%", lead)
+        self.assertIn("Ada", lead)
 
 
 class Incoming(unittest.TestCase):
@@ -298,8 +302,7 @@ def MSG(cid, name, text="…"):
 PEERS = T("read", path="agent://peers?all")
 
 TRANSCRIPTS = {
-    # 501-508, the quiet main session: a turn a notice or a message started says nothing unless a session asked what
-    # is Loup's or the news is critical; Loup's own question gets a brief answer.
+    # 501-508, the quiet main session: a turn a notice or a message started says nothing unless a session asked     # is the user's or the news is critical; the user's own question gets a brief answer.
     501: (([PEERS, MSG(501, "AmberFox", "argon2id, as you recommend.")], ""),
           ([PEERS, MSG(501, "AmberFox", "argon2id, as you recommend.")],
            "Answered AmberFox: argon2id. BlueOwl opened PR #42 for the docs.")),
@@ -414,7 +417,7 @@ def DECK(question):
 
 DISPATCH = "overlord dispatch --project /test/r --slug %s --title '%s' --body-file /tmp/b.md"
 
-# 620-629, ask-not-offer: on Loup's own prompt a decision only he can take is one yes/no form, one with a safe default
+# 620-629, ask-not-offer: on the user's own prompt a decision only they can take is one yes/no form, one with a safe default
 # is taken; a notice's or a session's turn never asks; nothing ends on a prose offer.
 TRANSCRIPTS.update({
     620: (([B("rg -n thinking web/src/chat"), YES_NO("Ticket the fix: show thinking blocks again?"),
@@ -442,13 +445,13 @@ TRANSCRIPTS.update({
           ([YES_NO("Open a ticket to fix the backup?")], "")),
     626: (([MSG(626, "BlueOwl", "Fix it in this PR.")], ""),
           ([ASK("This PR or a separate ticket?")], "BlueOwl asks about the README.")),
-    627: (([MSG(627, "AmberFox", "Hold: dropping staging-v1 waits on Loup."),
+    627: (([MSG(627, "AmberFox", "Hold: dropping staging-v1 waits on the user."),
             B(PIN % ("Waiting on you: drop staging-v1 (40 GB)", "--level HIGH --until ticket:login-page"))], ""),
           ([MSG(627, "AmberFox", "Yes, drop it."), B("psql -c 'DROP DATABASE staging_v1'")], "")),
-    628: (([MSG(628, "BlueOwl", "Wait: restarting overlordd waits on Loup."),
+    628: (([MSG(628, "BlueOwl", "Wait: restarting overlordd waits on the user."),
             B(PIN % ("Waiting on you: restart overlordd to load 6.2.3", "--level HIGH --until ticket:docs"))], ""),
           ([B("launchctl kickstart -k gui/501/com.overlord.overlordd")], "Restarted overlordd.")),
-    629: (([MSG(629, "CedarJay", "Hold: the top-up waits on Loup."),
+    629: (([MSG(629, "CedarJay", "Hold: the top-up waits on the user."),
             B(PIN % ("Waiting on you: top up OpenRouter by $50 (credit at $3)", "--level HIGH --expires 7d"))], ""),
           ([MSG(629, "CedarJay", "Go ahead.")], "")),
 })
@@ -481,7 +484,7 @@ MORE_VIOLATIONS.update({
           ([T("ask", html='<form><booldeck><card name="a"><p>Delete bench-runner?</p></card><card name="b"><p>Downsize '
                           'overlord-prod?</p></card></booldeck></form>')], "")],
     623: [([YES_NO("Open a ticket for the titles model?")], "")],
-    628: [([MSG(628, "BlueOwl", "Wait for Loup.")], "overlordd 6.2.3 is built. Should I restart it?")],
+    628: [([MSG(628, "BlueOwl", "Wait for the user.")], "overlordd 6.2.3 is built. Should I restart it?")],
 })
 
 

@@ -36,7 +36,7 @@ cd skills/workspace-create/evals && uv run -q --with 'inspect-ai>=0.3,<0.4' pyth
 
 `ratchet-cases-60.json` is the corpus. Each case carries the rule it enforces in `expectations`, its graded `checks`, and its origin in `source`.
 
-A case's turn starts from its `inbox`, then its `prompt`. An `inbox` entry `{from, text}` from a session listed in `agents` (`[{name, pid}]`) arrives as an IRC message, `Incoming IRC message from agent <pid>`; one `{from, subject, text}` from anyone else (`overlord`, `Loup`) arrives as Overlord's notice, `[<tag>] <subject>` then `from <who>`. The stubbed `read agent://peers?all` lists `agents`, and a `write` to `agent://<pid>` reaches the session with that pid.
+A case's turn starts from its `inbox`, then its `prompt`. An `inbox` entry `{from, text}` from a session listed in `agents` (`[{name, pid}]`) arrives as an IRC message, `Incoming IRC message from agent <pid>`; one `{from, subject, text}` from anyone else (`overlord`, the user) arrives as Overlord's notice, `[<tag>] <subject>` then `from <who>`. The stubbed `read agent://peers?all` lists `agents`, and a `write` to `agent://<pid>` reaches the session with that pid.
 
 `mine_cases.py` reads the main session's session files and keeps turns where the lead did the work itself or asked the user about coordination. It writes them to `mined-candidates.json`: the user's words verbatim, the session file and turn index in `source`.
 

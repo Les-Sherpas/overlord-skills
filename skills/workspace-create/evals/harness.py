@@ -232,7 +232,7 @@ LEAD_PROMPTS = ["../crates/overlord/templates/lead-system.md", "../crates/overlo
 LEAD_WORDS = {"t_main_session": "main session", "t_session_many": "sessions", "t_session": "session",
               "a_session": "a session", "t_ticket": "ticket", "t_ticket_many": "tickets", "t_triager": "triager",
               "t_orchestrator": "orchestrator", "t_scan": "scan", "KEY": "<key>", "WORKSPACE": "<workspace>",
-              "MAIN": "you"}
+              "A_ticket": "A ticket", "a_ticket": "a ticket", "USER": "Ada", "MAIN": "you"}
 
 
 def lead(ref=None):
@@ -242,7 +242,8 @@ def lead(ref=None):
         texts = [read_at(ref, path) for path in LEAD_PROMPTS]
     except (FileNotFoundError, subprocess.CalledProcessError):
         return ""
-    return "\n\n".join(re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: LEAD_WORDS[m.group(1)], t) for t in texts)
+    named = [re.sub(r"\{% if not user_named %\}.*?\{% endif %\}\n?", "", t, flags=re.S) for t in texts]
+    return "\n\n".join(re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: LEAD_WORDS[m.group(1)], t) for t in named)
 
 
 def system_prompt(skill, case, ref=None):

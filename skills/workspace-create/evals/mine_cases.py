@@ -266,9 +266,9 @@ def classify(turn):
 
 def context_for(agent, wks, pane):
     if not wks:
-        return (f"You are the queen {agent} of workspace /perso/workspace, already running. Your pane is {pane} "
+        return (f"You are the queen {agent} of workspace /test/workspace, already running. Your pane is {pane} "
                 f"(tab queen). No worker is idle.")
-    return (f"You are the queen {agent} of workspace /perso/workspace, already running. Your pane is {pane} "
+    return (f"You are the queen {agent} of workspace /test/workspace, already running. Your pane is {pane} "
             f"(tab queen). Workers: " + ", ".join(wks) + ". Their panes are open and they are idle.")
 
 

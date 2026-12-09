@@ -106,10 +106,10 @@ class Mine(unittest.TestCase):
 
     def test_the_context_names_the_lead_and_the_workers_it_has_used(self):
         self.assertEqual(mine_cases.context_for("AmberFox", [], "w8:p1"),
-                         "You are the queen AmberFox of workspace /perso/workspace, already running. Your pane is "
+                         "You are the queen AmberFox of workspace /test/workspace, already running. Your pane is "
                          "w8:p1 (tab queen). No worker is idle.")
         self.assertEqual(mine_cases.context_for("AmberFox", ["BlueOwl", "CedarJay"], "w8:p1"),
-                         "You are the queen AmberFox of workspace /perso/workspace, already running. Your pane is "
+                         "You are the queen AmberFox of workspace /test/workspace, already running. Your pane is "
                          "w8:p1 (tab queen). Workers: BlueOwl, CedarJay. Their panes are open and they are idle.")
 
     def test_a_session_with_a_stray_line_still_yields_its_candidate(self):

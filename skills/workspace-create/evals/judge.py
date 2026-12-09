@@ -10,7 +10,7 @@ and a judge is an instrument that has to be validated before its scores mean any
     python3 judge.py score  --run DIR --sheet judge-labels.jsonl --out predictions.jsonl [--model ...]
     python3 judge.py agree  --labels judge-labels.jsonl.labelled --predictions predictions.jsonl
 
-`sheet` writes the 50 trajectories Loup labels; `score` writes the judge's verdicts on the same
+`sheet` writes the 50 trajectories the user labels; `score` writes the judge's verdicts on the same
 50, which can be produced before or after the labels exist (the labels are independent of it);
 `agree` prints accuracy, Cohen's kappa and the per-family split.
 """
