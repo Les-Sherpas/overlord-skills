@@ -1,13 +1,28 @@
 {
   "name": "overlord-skills",
-  "owner": { "name": "Loup Peluso" },
-  "metadata": { "description": "The agent skills of Overlord, loaded by omp" },
+  "owner": {
+    "name": "Loup Peluso"
+  },
+  "metadata": {
+    "description": "The agent skills of Overlord, loaded by omp"
+  },
   "plugins": [
     {
       "name": "overlord-skills",
       "description": "Pipelines (research, bugfix, feature, sanitize, brainstorm), document tools, design skills and the workspace procedures",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./"
+    },
+    {
+      "name": "impeccable",
+      "description": "Designs, critiques, polishes and hardens frontend interfaces; linked from its upstream repository, not vendored",
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable",
+        "sha": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382"
+      },
+      "version": "4.13.8"
     }
   ]
 }

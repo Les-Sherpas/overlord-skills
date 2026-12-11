@@ -1,7 +1,8 @@
 /**
  * `bun scripts/check-skills.ts [--base <ref>]`: the repository's check. Each `skills/<name>/SKILL.md` has a frontmatter
  * whose `name` is its directory and whose `description` is not empty; the README lists exactly the skills there are;
- * `.omp-plugin/marketplace.json` names one plugin with a x.y.z `version`; and, with `--base <ref>`, a change to any file
+ * `.omp-plugin/marketplace.json` names exactly one local plugin (a string `source`; the others are links to a
+ * repository) with a x.y.z `version`; and, with `--base <ref>`, a change to any file
  * under `skills/` since that ref comes with a different `version` (omp caches a plugin by it: without a bump
  * `omp plugin upgrade` finds nothing new). Exits 1 naming each problem.
  */
@@ -81,14 +82,18 @@ export function skillProblems(root: string): string[] {
   return problems;
 }
 
-/** The plugin version of a marketplace.json text; throws when it has none or is not x.y.z. */
+/** The version of the one local plugin (string `source`) of a marketplace.json text; throws when there is not exactly one or it has no x.y.z version. Linked plugins (object `source`) are not checked. */
 export function pluginVersion(json: string): string {
   const plugins: unknown = (JSON.parse(json) as { plugins?: unknown }).plugins;
-  const version = Array.isArray(plugins)
-    ? (plugins[0] as { version?: unknown } | undefined)?.version
-    : undefined;
+  const local = (Array.isArray(plugins) ? plugins : []).filter(
+    (p: unknown) => typeof (p as { source?: unknown } | null)?.source === "string",
+  ) as { version?: unknown }[];
+  if (local.length !== 1) {
+    throw new Error(`${MARKETPLACE}: ${local.length} local plugins (string source), expected exactly 1`);
+  }
+  const version = local[0]?.version;
   if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/u.test(version)) {
-    throw new Error(`${MARKETPLACE}: its plugin has no x.y.z version`);
+    throw new Error(`${MARKETPLACE}: its local plugin has no x.y.z version`);
   }
   return version;
 }
