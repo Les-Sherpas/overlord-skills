@@ -1,4 +1,4 @@
-// `bun test scripts/`: the scrub gate `just evals-test` runs over skills/, through its exported functions on temporary
+// `bun test scripts/`: the scrub gate `just scrub-test` runs over skills/, through its exported functions on temporary
 // files.
 import { afterAll, beforeAll, describe, expect, test as it } from "bun:test";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
