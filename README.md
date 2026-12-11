@@ -7,6 +7,10 @@ omp alone can load them too: `omp plugin marketplace add spare-cycles/overlord-s
 
 Every skill is optional: no Overlord prompt requires one.
 
+`impeccable` is not in this repository: the catalog's `impeccable` plugin links to
+[`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) (Apache-2.0), pinned to a commit; install it with
+`omp plugin install impeccable@overlord-skills`.
+
 | Skill | What it does |
 |---|---|
 | `brainstorm` | Turns a half-formed idea into a design the user approves before any code is written. |
@@ -14,7 +18,6 @@ Every skill is optional: no Overlord prompt requires one.
 | `cite-or-refuse` | Answers only from official sources it cites, and refuses when none exists. |
 | `fact-check-document` | Verifies every factual claim of a document against a tiered evidence hierarchy. |
 | `feature` | Ships a feature from a description to merged pull requests, with tests and a fresh-context review. |
-| `impeccable` | Designs, critiques, polishes and hardens frontend interfaces (vendored from `pbakaus/impeccable`). |
 | `lavish` | Turns complex answers into reviewable HTML artifacts through `overlord lavish` (vendored from `kunchenguid/lavish-axi`). |
 | `refine-document` | Rewrites one document to be factual, concise and organised for a declared reader. |
 | `research` | Answers a research question through a seven-stage pipeline into a fully cited report. |
@@ -28,9 +31,9 @@ Every skill is optional: no Overlord prompt requires one.
 
 ## Layout
 
-`skills/<name>/SKILL.md` (one level, omp's layout) and `.omp-plugin/marketplace.json`, whose one plugin is the
-repository root. A skill's own files (`references/`, `scripts/`, `evals/`) stay under its directory.
-`impeccable` and `lavish` keep their upstream `LICENSE`; `lavish`'s `npx -y lavish-axi` is `overlord lavish`.
+`skills/<name>/SKILL.md` (one level, omp's layout) and `.omp-plugin/marketplace.json`, whose `overlord-skills` plugin is the
+repository root (the only local plugin; the others link to a repository). A skill's own files (`references/`, `scripts/`, `evals/`) stay under its directory.
+`lavish` keeps its upstream `LICENSE`; its `npx -y lavish-axi` is `overlord lavish`.
 
 ## Eval tooling
 
@@ -40,13 +43,13 @@ round against OpenRouter.
 
 ## License
 
-MIT; `impeccable` and `lavish` under their own licenses.
+MIT; `lavish` under its own license.
 
 ## Checks
 
 `just check` (CI runs it on each pull request: `.woodpecker/check.yaml`) fails when a skill's frontmatter `name` is not its
 directory or its `description` is empty, when this README's table lacks a skill or lists one that is gone, or, on a pull
-request, when a skill file changed and the plugin `version` did not.
+request, when a skill file changed and the local plugin's `version` did not (linked plugins are exempt).
 
 ## Releasing a change
 

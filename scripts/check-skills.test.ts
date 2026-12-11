@@ -66,12 +66,21 @@ describe("the skills of a repository", () => {
 
 describe("the plugin version", () => {
   it("must be x.y.z and must change with a skill file", () => {
-    expect(pluginVersion('{"plugins":[{"version":"1.2.3"}]}')).toBe("1.2.3");
-    expect(() => pluginVersion('{"plugins":[{}]}')).toThrow();
-    expect(() => pluginVersion('{"plugins":[{"version":"v1"}]}')).toThrow();
+    expect(pluginVersion('{"plugins":[{"source":"./","version":"1.2.3"}]}')).toBe("1.2.3");
+    expect(() => pluginVersion('{"plugins":[{"source":"./"}]}')).toThrow();
+    expect(() => pluginVersion('{"plugins":[{"source":"./","version":"v1"}]}')).toThrow();
     expect(bumpProblem(["skills/a/SKILL.md"], "1.0.0", "1.0.0")).toContain("bump it");
     expect(bumpProblem(["skills/a/SKILL.md"], "1.0.0", "1.0.1")).toBeNull();
     expect(bumpProblem(["README.md"], "1.0.0", "1.0.0")).toBeNull();
+  });
+
+  it("ignores linked plugins and needs exactly one local one", () => {
+    const linked = { name: "l", source: { repo: "o/r", source: "github" }, version: "bad" };
+    expect(pluginVersion(JSON.stringify({ plugins: [linked, { source: "./", version: "2.0.0" }] }))).toBe("2.0.0");
+    expect(() => pluginVersion(JSON.stringify({ plugins: [linked] }))).toThrow("0 local plugins");
+    expect(() =>
+      pluginVersion(JSON.stringify({ plugins: [{ source: "./", version: "1.0.0" }, { source: "./b", version: "1.0.0" }] })),
+    ).toThrow("2 local plugins");
   });
 
   it("main exits 1 for a bad repository and 0 for a good one", () => {
