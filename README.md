@@ -34,7 +34,7 @@ MIT.
 
 ## Checks
 
-`just check` (CI runs it on each pull request: `.woodpecker/check.yaml`) fails when a skill's frontmatter `name` is not its
+`just check` (CI runs it on each pull request: `.github/workflows/check.yaml`) fails when a skill's frontmatter `name` is not its
 directory or its `description` is empty, when this README's table lacks a skill or lists one that is gone, or, on a pull
 request, when a skill file changed and the local plugin's `version` did not (linked plugins are exempt).
 
