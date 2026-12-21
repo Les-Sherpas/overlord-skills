@@ -1,6 +1,6 @@
 ---
 name: overlord-delegate-to-omp
-description: The rule for changing Overlord itself: what Overlord leaves to omp, where it may add its own layer, and what a pull request says when omp lacks something. Use before designing or reviewing an Overlord change that touches skills, MCP servers, credentials, sessions, the browser relay, models, memory, jobs, settings or omp upgrades.
+description: The rule for changing Overlord itself — what Overlord leaves to omp, where it may add its own layer, and what a pull request says when omp lacks something. Use before designing or reviewing an Overlord change that touches skills, MCP servers, credentials, sessions, the browser relay, models, memory, jobs, settings or omp upgrades.
 ---
 
 # Delegate to omp
