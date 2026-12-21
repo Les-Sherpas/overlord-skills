@@ -18,6 +18,12 @@ Every skill is optional: no Overlord prompt requires one.
 | `cite-or-refuse` | Answers only from official sources it cites, and refuses when none exists. |
 | `fact-check-document` | Verifies every factual claim of a document against a tiered evidence hierarchy. |
 | `feature` | Ships a feature from a description to merged pull requests, with tests and a fresh-context review. |
+| `overlord-agent-native-code` | How code is written in Overlord's repositories for the next agent to maintain: findable names, explicit data flow, invariants, tests as specification. |
+| `overlord-delegate-to-omp` | What an Overlord change leaves to omp, where Overlord may add its own layer, and what a pull request says when omp lacks something. |
+| `overlord-design-change` | How an Overlord worker takes an interface change: critique first, then alternatives when the shape is open or exactly the specified shape. |
+| `overlord-lead-replies` | Right and wrong replies, silences and question cards for the Overlord main session. |
+| `overlord-lead-sessions` | How the Overlord main session reads, dispatches, unblocks, cleans up and retires its sessions. |
+| `overlord-pull-request` | A worker's pull request from merge slot to merge: gate, self-review, readiness, what the land sends back, trains, titles. |
 | `refine-document` | Rewrites one document to be factual, concise and organised for a declared reader. |
 | `research` | Answers a research question through a seven-stage pipeline into a fully cited report. |
 | `scan-code-quality` | Scans a codebase for structural quality issues and ranks them with refactor suggestions. |

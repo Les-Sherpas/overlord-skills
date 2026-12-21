@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "overlord-skills",
-      "description": "Pipelines (research, bugfix, feature, brainstorm), document tools and code-quality scanning",
-      "version": "1.2.0",
+      "description": "Pipelines (research, bugfix, feature, brainstorm), document tools, code-quality scanning and the Overlord session guides",
+      "version": "1.3.0",
       "source": "./"
     },
     {
